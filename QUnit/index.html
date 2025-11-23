@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>QUnit Tests</title>
+  <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-2.20.0.css">
+  <link id="theme-style" rel="stylesheet" href="styles/default.css">
+  <style>
+    #styleSwitcher {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 9999;
+      background: white;
+      padding: 15px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    #styleSwitcher h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+    }
+
+    #styleSwitcher button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      border: 1px solid #999;
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+
+    #styleSwitcher button:hover {
+      background: #ddd;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="styleSwitcher">
+    <h3>Zmień tło:</h3>
+    <button onclick="setActiveStyle('default')">Default</button>
+    <button onclick="setActiveStyle('red')">Red</button>
+    <button onclick="setActiveStyle('lime')">Lime</button>
+  </div>
+
+  <div id="qunit"></div>
+  <div id="qunit-fixture">
+    <div id="workspaceNav">
+      <a href="#w1" data-sohbtn="workspace" data-sohgroup="workspace" data-sohno="1">1</a>
+      <a href="#w2" data-sohbtn="workspace" data-sohgroup="workspace" data-sohno="2">2</a>
+      <a href="#wa" data-sohbtn="workspace" data-sohgroup="workspace" data-sohno="new">+</a>
+    </div>
+    <section id="content">
+      <section data-sohcanv="workspace" data-sohgroup="workspace" data-sohno="1">Body #1</section>
+      <section data-sohcanv="workspace" data-sohgroup="workspace" data-sohno="2">Body #2</section>
+    </section>
+  </div>
+
+  <script src="https://code.jquery.com/qunit/qunit-2.20.0.js"></script>
+
+  <script>
+    function setActiveStyle(styleName) {
+      var link = document.getElementById('theme-style');
+      if (link) {
+        link.href = 'styles/' + styleName + '.css';
+      }
+    }
+  </script>
+
+  <script src="Workspaces/core.mkNode.js"></script>
+  <script src="Workspaces/workspaces.js"></script>
+
+  <script src="tests.js"></script>
+</body>
+
+</html>
